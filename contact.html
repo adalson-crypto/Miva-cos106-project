@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Gateway</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">MIVA<span>.STUDENT</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="planner.html">Planner</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="section-container">
+        <header class="module-header">
+            <span class="badge">Security Handshake</span>
+            <h1 class="section-title">Secure Contact Transmission</h1>
+            <p class="subtitle-text">Submit verified data inputs to request system integration nodes.</p>
+        </header>
+
+        <div class="contact-wrapper">
+            <form id="contactForm" class="premium-form" novalidate>
+                <div class="form-group">
+                    <label for=\"fullName\">Full Identity Vector</label>
+                    <input type="text" id="fullName" placeholder="Your full identity sequence">
+                </div>
+                <div class="form-group">
+                    <label for="email">Institutional Routing Mail</label>
+                    <input type="email" id="email" placeholder="i.umega6344@miva.edu.ng">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Validated Target Mobile Line</label>
+                    <input type="tel" id="phone" placeholder="07026492766">
+                </div>
+                <div class="form-group">
+                    <label for="message">Transmission Message Block</label>
+                    <textarea id="message" rows="6" placeholder="Construct message string sequence..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary full-width">Transmit Data Packet</button>
+                <div id="formFeedback" class="form-feedback"></div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="premium-footer">
+        <p>&copy; 2026 MIVA Open University. Developed by Isaac Terungwa Umega. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const contactForm = document.getElementById('contactForm');
+            const formFeedback = document.getElementById('formFeedback');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById('fullName').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                // Validation Rule 1: No Null Empty Buffers
+                if (!name || !email || !phone || !message) {
+                    formFeedback.className = "form-feedback error";
+                    formFeedback.innerText = "Execution Blocked: All form input fields require values.";
+                    return;
+                }
+
+                // Validation Rule 2: Strict Email Pattern Checks
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    formFeedback.className = "form-feedback error";
+                    formFeedback.innerText = "Execution Blocked: Input layout must match standard email routing syntax.";
+                    return;
+                }
+
+                // Validation Rule 3: Digits Only for Phones
+                const digitRegex = /^\d+$/;
+                if (!digitRegex.test(phone)) {
+                    formFeedback.className = "form-feedback error";
+                    formFeedback.innerText = "Execution Blocked: Contact lines must contain numeric values exclusively.";
+                    return;
+                }
+
+                // Output Authorized Handshake Signal
+                formFeedback.className = "form-feedback success";
+                formFeedback.innerText = "Data Transmitted. System handshake verified successfully.";
+                contactForm.reset();
+            });
+        });
+    </script>
+</body>
+</html>
